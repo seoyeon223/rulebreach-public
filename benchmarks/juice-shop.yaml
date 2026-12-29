@@ -1,0 +1,14 @@
+target: {name: juice-shop}
+authorization: {owner: practice, basis: public practice app run locally}
+launch: {image: bkimminich/juice-shop, port: 3000}
+accounts:
+  - name: 사용자 A
+    setup: [{post: /api/Users/, json: {email: rpa@example.com, password: Rp-pass-1, passwordRepeat: Rp-pass-1, securityQuestion: {id: 1}, securityAnswer: x}}]
+    login: {post: /rest/user/login, json: {email: rpa@example.com, password: Rp-pass-1}}
+    storage: [token]
+    ids: {email: rpa@example.com}
+  - name: 사용자 B
+    setup: [{post: /api/Users/, json: {email: rpb@example.com, password: Rp-pass-2, passwordRepeat: Rp-pass-2, securityQuestion: {id: 1}, securityAnswer: x}}]
+    login: {post: /rest/user/login, json: {email: rpb@example.com, password: Rp-pass-2}}
+    storage: [token]
+    ids: {email: rpb@example.com}

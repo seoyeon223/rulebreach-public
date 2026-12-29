@@ -1,0 +1,23 @@
+fixed: phpmyadmin/phpmyadmin:4.8.2
+target:
+  name: phpmyadmin
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: phpmyadmin/phpmyadmin:4.8.1
+  port: 80
+  services:
+  - name: db
+    image: mariadb:10.6
+    user: mysql
+    env:
+      MARIADB_ROOT_PASSWORD: rootpass
+  env:
+    PMA_HOST: db
+    PMA_USER: root
+    PMA_PASSWORD: rootpass
+  switch_user: true
+  ready_timeout: 90
+scan:
+  minutes: 9

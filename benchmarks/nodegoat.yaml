@@ -1,0 +1,16 @@
+target: {name: nodegoat}
+authorization: {owner: practice, basis: public practice app run locally}
+launch:
+  image: 1njected/nodegoat:latest
+  command: sh -c "until node artifacts/db-reset.js; do sleep 2; done; node server.js"
+  port: 4000
+  ready_timeout: 180
+  env: {MONGODB_URI: "mongodb://mongo:27017/nodegoat", MONGOLAB_URI: "mongodb://mongo:27017/nodegoat"}
+  services:
+    - {name: mongo, image: "mongo:4.4", user: "999:999"}
+accounts:
+  - name: 사용자 가
+    login: {post: /login, form: {userName: user1, password: User1_123}}
+  - name: 사용자 나
+    login: {post: /login, form: {userName: user2, password: User2_123}}
+scan: {minutes: 9}

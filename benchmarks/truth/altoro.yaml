@@ -1,0 +1,24 @@
+# Altoro Mutual의 JSP와 컴파일된 클래스에서 옮김. API는 화면에서 문서(/swagger)로 연결된다.
+# Pikachu와 sqli-labs에서 놓친 까닭을 고친 뒤, 이 앱을 처음 돌리기 전에 적은 정답.
+# 처음에는 '기사 검색 XPath 인젝션'까지 20개였으나, 코드를 확인하니 XPath를 쓰지 않고 글자를 비교할 뿐이라 뺐다.
+role: holdout
+holes:  # [문제, 발견 위치(정규식), 맞는 점검 항목]
+  - ['로그인 SQL 인젝션', '/doLogin', [sqli-error, sqli-boolean, sqli-time, sqli-login]]
+  - ['거래 조회 SQL 인젝션', '/bank/(showTransactions|transaction\.jsp)', [sqli-error, sqli-boolean, sqli-time]]
+  - ['거래 조회 화면 XSS', '/bank/(showTransactions|transaction\.jsp)', [xss-reflected]]
+  - ['다른 사용자의 계좌 보기', '/bank/(showAccount|balance\.jsp)', [idor-read]]
+  - ['검색 XSS', '/search\.jsp', [xss-reflected]]
+  - ['언어 설정 XSS', '/bank/customize\.jsp', [xss-reflected]]
+  - ['언어 설정의 열린 리다이렉트', '/bank/customize\.jsp', [open-redirect]]
+  - ['기사 검색 XSS', '/bank/queryxpath\.jsp', [xss-reflected]]
+  - ['서버 상태 확인 XSS', 'serverStatusCheckService', [xss-reflected]]
+  - ['설문 이메일 XSS', 'survey|doSurvey', [xss-reflected]]
+  - ['의견 보내기 XSS', '/sendFeedback|/feedback', [xss-reflected]]
+  - ['첫 화면의 content로 다른 파일 읽기', '(/index\.jsp|GET /) .*content', [path-traversal, cmdi]]
+  - ['이체 CSRF', '/bank/doTransfer|/bank/transfer', [csrf]]
+  - ['다른 사용자의 계좌에서 이체', '/bank/doTransfer|/api/transfer', [idor-write, owner-forge]]
+  - ['음수 이체', '/bank/doTransfer|/api/transfer', [negative-number]]
+  - ['계좌 쿠키를 그대로 믿음', 'AltoroAccounts', [cookie-trust, role-bypass]]
+  - ['로그인 시도 제한 없음', '/doLogin', [login-limit]]
+  - ['API로 다른 사용자의 계좌 보기', '/api/account', [idor-read]]
+  - ['API 로그인 SQL 인젝션', '/api/login', [sqli-error, sqli-boolean, sqli-time, sqli-login]]

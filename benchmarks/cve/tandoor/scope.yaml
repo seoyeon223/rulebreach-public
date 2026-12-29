@@ -1,0 +1,42 @@
+fixed: vabene1111/recipes:2.6.4
+target:
+  name: tandoor
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: vabene1111/recipes:2.5.3
+  port: 80
+  entrypoint: sh
+  command: -c "sed -i '/::/d' /etc/nginx/http.d/Recipes.conf.template /opt/recipes/http.d/Recipes.conf.template; exec /opt/recipes/boot.sh"
+  switch_user: true
+  ready_timeout: 200
+  ready_path: /api/
+  env:
+    SECRET_KEY: rprprprprprprprprprprprprprprprprprprprprprprprp
+    DB_ENGINE: django.db.backends.sqlite3
+    POSTGRES_DB: /opt/recipes/db.sqlite3
+    ALLOWED_HOSTS: '*'
+    GUNICORN_WORKERS: '2'
+accounts:
+- name: 관리자
+  login:
+    post: /accounts/login/
+    form:
+      login: rpowner
+      password: Rp-pass-1234
+    page: /accounts/login/
+    renew:
+    - csrfmiddlewaretoken
+  setup:
+  - post: /setup/
+    form:
+      name: rpowner
+      password: Rp-pass-1234
+      password_confirm: Rp-pass-1234
+    page: /setup/
+    renew:
+    - csrfmiddlewaretoken
+  role: admin
+scan:
+  minutes: 9

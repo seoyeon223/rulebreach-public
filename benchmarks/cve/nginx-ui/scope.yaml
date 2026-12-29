@@ -1,0 +1,24 @@
+fixed: uozi/nginx-ui:v2.3.3
+target:
+  name: nginx-ui
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: uozi/nginx-ui:v2.3.2
+  port: 9000
+  entrypoint: sh
+  command: -c "mkdir -p /etc/nginx-ui && cp -rn /usr/local/etc/nginx/. /etc/nginx/ && exec nginx-ui --config /etc/nginx-ui/app.ini"
+  switch_user: true
+  env:
+    NGINX_UI_NODE_SKIP_INSTALLATION: 'true'
+    NGINX_UI_PREDEFINED_USER_NAME: rpowner
+    NGINX_UI_PREDEFINED_USER_PASSWORD: Rp-pass-1234
+    NGINX_UI_NODE_SECRET: rp-node-secret-1
+accounts:
+- name: 관리자
+  headers:
+    X-Node-Secret: rp-node-secret-1
+  role: admin
+scan:
+  minutes: 9

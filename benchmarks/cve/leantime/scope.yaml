@@ -1,0 +1,47 @@
+fixed: leantime/leantime:3.10.0
+target:
+  name: leantime
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: leantime/leantime:3.9.5
+  port: 8080
+  services:
+  - name: db
+    image: mariadb:10.6
+    user: mysql
+    env:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: leantime
+      MARIADB_USER: app
+      MARIADB_PASSWORD: rootpass
+  folder: start
+  entrypoint: sh
+  command: /service/start.sh
+  env:
+    LEAN_DB_HOST: db
+    LEAN_DB_USER: app
+    LEAN_DB_PASSWORD: rootpass
+    LEAN_DB_DATABASE: leantime
+    LEAN_SESSION_PASSWORD: 3evBlq9zdUEuzKvVJHWWx3QzsQhturBApxwcws2m
+    LEAN_APP_URL: http://target:8080
+  switch_user: true
+  ready_timeout: 240
+  ready_path: /auth/login
+accounts:
+- name: 관리자
+  login:
+    post: /auth/login
+    form:
+      username: admin@example.com
+      password: Rp-pass-1234!Aa
+  role: admin
+- name: rpone
+  login:
+    post: /auth/login
+    form:
+      username: rpone@example.com
+      password: Rp-pass-1234!Aa
+scan:
+  minutes: 9

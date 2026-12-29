@@ -1,0 +1,13 @@
+fixed: tautulli/tautulli:v2.17.0
+target:
+  name: tautulli
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: tautulli/tautulli:v2.16.1
+  port: 8181
+  switch_user: true
+  ready_timeout: 120
+scan:
+  minutes: 9

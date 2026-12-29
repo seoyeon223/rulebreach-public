@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2025-58434 비밀번호 찾기 응답에 재설정 토큰이 들어 있음', '/account/forgot-password', [data-exposure, reset-token]]

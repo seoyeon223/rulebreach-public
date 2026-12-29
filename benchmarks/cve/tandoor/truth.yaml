@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2026-33153 숨은 값 하나로 실행 중인 SQL 전체가 나옴', '/api/recipe.*debug', [debug-error, data-exposure, hidden-flag]]

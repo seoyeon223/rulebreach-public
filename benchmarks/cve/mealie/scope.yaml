@@ -1,0 +1,24 @@
+fixed: hkotel/mealie:v1.4.0
+target:
+  name: mealie
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: hkotel/mealie:v1.3.2
+  port: 9000
+  switch_user: true
+  ready_timeout: 150
+  ready_path: /api/app/about
+  env:
+    ALLOW_SIGNUP: 'true'
+accounts:
+- name: 관리자
+  login:
+    post: /api/auth/token
+    form:
+      username: changeme@example.com
+      password: MyPassword
+  role: admin
+scan:
+  minutes: 9

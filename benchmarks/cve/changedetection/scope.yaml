@@ -1,0 +1,11 @@
+fixed: dgtlmoon/changedetection.io:0.54.4
+target:
+  name: changedetection
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: dgtlmoon/changedetection.io:0.54.1
+  port: 5000
+scan:
+  minutes: 9

@@ -1,0 +1,15 @@
+fixed: nicolargo/glances:4.5.1
+target:
+  name: glances
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: nicolargo/glances:4.5.0.5
+  entrypoint: /venv/bin/python
+  command: -m glances -C /service/glances.conf -w
+  port: 61208
+  folder: conf
+  ready_timeout: 90
+scan:
+  minutes: 9

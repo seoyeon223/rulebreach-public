@@ -1,0 +1,13 @@
+fixed: stirlingtools/stirling-pdf:1.1.0
+target:
+  name: stirling
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: stirlingtools/stirling-pdf:1.0.2
+  port: 8080
+  switch_user: true
+  ready_timeout: 150
+scan:
+  minutes: 9

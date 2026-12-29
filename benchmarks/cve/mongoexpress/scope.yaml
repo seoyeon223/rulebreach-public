@@ -1,0 +1,23 @@
+fixed: mongo-express:0.54.0
+target:
+  name: mongoexpress
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: mongo-express:0.49.0
+  port: 8081
+  ready_timeout: 90
+  services:
+  - name: mongo
+    image: mongo:3.6
+    user: mongodb
+  env:
+    ME_CONFIG_MONGODB_SERVER: mongo
+accounts:
+- name: 관리자
+  headers:
+    Authorization: Basic YWRtaW46cGFzcw==
+  role: admin
+scan:
+  minutes: 9

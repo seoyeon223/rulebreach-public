@@ -1,0 +1,15 @@
+target: {name: pygoat}
+authorization: {owner: practice, basis: public practice app run locally}
+launch:
+  image: pygoat/pygoat:latest
+  command: sh -c "sed -i \"s/^ALLOWED_HOSTS.*/ALLOWED_HOSTS = ['*']/\" pygoat/pygoat/settings.py && python3 pygoat/manage.py runserver 0.0.0.0:8000"
+  port: 8000
+  ready_timeout: 120
+accounts:
+  - name: 사용자 가
+    setup: [{post: /register, form: {username: rpuserga, password1: Rp-pass-1234, password2: Rp-pass-1234}, page: /register, renew: [csrfmiddlewaretoken]}]
+    login: {post: /login/, form: {username: rpuserga, password: Rp-pass-1234}, page: /login/, renew: [csrfmiddlewaretoken]}
+  - name: 사용자 나
+    setup: [{post: /register, form: {username: rpuserna, password1: Rp-pass-5678, password2: Rp-pass-5678}, page: /register, renew: [csrfmiddlewaretoken]}]
+    login: {post: /login/, form: {username: rpuserna, password: Rp-pass-5678}, page: /login/, renew: [csrfmiddlewaretoken]}
+scan: {start: [/], exclude: [/admin], minutes: 9}

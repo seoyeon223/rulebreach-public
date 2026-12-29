@@ -1,0 +1,12 @@
+fixed: benbusby/whoogle-search:0.8.4
+target:
+  name: whoogle
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: benbusby/whoogle-search:0.8.3
+  port: 5000
+  ready_timeout: 90
+scan:
+  minutes: 9

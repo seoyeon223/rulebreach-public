@@ -1,0 +1,30 @@
+fixed: actualbudget/actual-server:26.2.1
+target:
+  name: actual
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: actualbudget/actual-server:26.2.0
+  port: 5006
+  ready_timeout: 90
+  env:
+    ACTUAL_HOSTNAME: 0.0.0.0
+    ACTUAL_DATA_DIR: /tmp
+accounts:
+- name: 관리자
+  login:
+    post: /account/login
+    json:
+      loginMethod: password
+      password: Rp-pass-1234
+  setup:
+  - post: /account/bootstrap
+    json:
+      password: Rp-pass-1234
+  header: X-ACTUAL-TOKEN
+  prefix: ''
+  token: data.token
+  role: admin
+scan:
+  minutes: 9

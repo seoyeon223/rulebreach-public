@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2025-54875 가입 요청에 값 하나를 더하면 관리자가 됨', 'c=user&a=create|new_user_is_admin', [mass-assignment, role-bypass]]

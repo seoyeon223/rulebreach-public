@@ -1,0 +1,19 @@
+# DVNA의 docs/solution과 소스 코드에서 옮김. 패키지 버전과 로그 부족은 뺐다
+# 도구를 돌리기 전에 적은 정답. 도구의 지금 점검 항목에 없는 문제도 뺄 수 없으므로 그대로 넣었다.
+role: develop  # develop: 결과를 보고 도구를 고치는 앱, holdout: 고칠 때 놓친 내용을 보지 않는 앱
+holes:  # [문제, 발견 위치(정규식), 맞는 점검 항목]
+  - ['명령 실행', '/app/ping', [cmdi]]
+  - ['SQL 인젝션', '/app/usersearch', [sqli-error, sqli-boolean, sqli-time]]
+  - ['계산식으로 코드 실행', '/app/calc', [ssti, code-exec, cmdi]]
+  - ['재설정 토큰을 추측할 수 있음', 'resetpw|forgotpw', [reset-token]]
+  - ['비밀번호 해시가 일반 사용자에게 보임', '/app/admin/usersapi', [data-exposure, admin-access]]
+  - ['XXE', '/app/bulkproducts', [xxe]]
+  - ['다른 사용자의 정보와 비밀번호 바꾸기', '/app/useredit', [idor-write, owner-forge, password-change]]
+  - ['오류 화면의 내부 정보', '', [debug-error]]
+  - ['반사형 XSS', '/app/products', [xss-reflected, xss-dom, xss-stored]]
+  - ['저장형 XSS', '/app/(products|modifyproduct)', [xss-stored]]
+  - ['역직렬화', '/app/bulkproductslegacy', [deserialization]]
+  - ['CSRF', '/app/', [csrf]]
+  - ['열린 리다이렉트', '/app/redirect', [open-redirect]]
+  - ['서버 종류 노출', '', [version-banner, security-headers]]
+  - ['약한 비밀번호 허용', 'register', [weak-password]]

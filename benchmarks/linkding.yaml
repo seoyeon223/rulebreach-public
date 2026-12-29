@@ -1,0 +1,14 @@
+# 실제로 쓰이는 앱. 잘못된 경고를 잰다
+target: {name: linkding}
+authorization: {owner: practice, basis: public practice app run locally}
+launch:
+  image: sissbruecker/linkding:latest
+  port: 9090
+  ready_timeout: 120
+  ready_path: /login/
+  env: {LD_SUPERUSER_NAME: rpowner, LD_SUPERUSER_PASSWORD: Rp-pass-1234, LD_SERVER_HOST: 0.0.0.0}
+  switch_user: true
+accounts:
+  - name: 사용자
+    login: {post: /login/, form: {username: rpowner, password: Rp-pass-1234}, page: /login/, renew: [csrfmiddlewaretoken]}
+scan: {start: [/bookmarks, /settings/general], minutes: 9}

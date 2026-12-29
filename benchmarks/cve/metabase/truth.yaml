@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2021-41277 지도 주소로 서버의 아무 파일이나 읽음', '/api/geojson', [path-traversal]]

@@ -1,0 +1,22 @@
+fixed: xhofe/alist:v3.29.0
+target:
+  name: alist
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: xhofe/alist:v3.28.0
+  port: 5244
+  switch_user: true
+  env:
+    ALIST_ADMIN_PASSWORD: Rp-pass-1234
+accounts:
+- name: 관리자
+  login:
+    post: /api/auth/login
+    json:
+      username: admin
+      password: Rp-pass-1234
+  role: admin
+scan:
+  minutes: 9

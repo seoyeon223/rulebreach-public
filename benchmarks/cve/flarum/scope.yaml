@@ -1,0 +1,42 @@
+fixed: crazymax/flarum:1.8.5
+target:
+  name: flarum
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: crazymax/flarum:1.8.3
+  port: 8000
+  services:
+  - name: db
+    image: mariadb:10.6
+    user: mysql
+    env:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: flarum
+      MARIADB_USER: app
+      MARIADB_PASSWORD: rootpass
+  env:
+    FLARUM_BASE_URL: http://target:8000
+    FLARUM_FORUM_TITLE: rp
+    DB_HOST: db
+    DB_NAME: flarum
+    DB_USER: app
+    DB_PASSWORD: rootpass
+    DB_PREFIX: flarum_
+  folder: start
+  entrypoint: sh
+  command: /service/start.sh
+  switch_user: true
+  ready_timeout: 240
+accounts:
+- name: 관리자
+  login:
+    post: /login
+    json:
+      identification: flarum
+      password: flarum
+    page: /
+  role: admin
+scan:
+  minutes: 9

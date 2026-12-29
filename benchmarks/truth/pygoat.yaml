@@ -1,0 +1,20 @@
+# PyGoat의 실습 화면과 introduction/views.py, urls.py에서 옮김. 패키지 버전 실습은 A9 Lab(yaml)으로만 셌다
+# 도구를 돌리기 전에 적은 정답. 도구의 지금 점검 항목에 없는 문제도 뺄 수 없으므로 그대로 넣었다.
+role: holdout  # develop: 결과를 보고 도구를 고치는 앱, holdout: 고칠 때 놓친 내용을 보지 않는 앱
+holes:  # [문제, 발견 위치(정규식), 맞는 점검 항목]
+  - ['XSS', '/xssL', [xss-reflected, xss-dom, xss-stored]]
+  - ['SQL 인젝션 로그인', '/sql_lab', [sqli-error, sqli-boolean, sqli-time, sqli-login]]
+  - ['SQL 인젝션', '/injection_sql_lab', [sqli-error, sqli-boolean, sqli-time, sqli-login]]
+  - ['역직렬화', '/insec_des_lab', [deserialization]]
+  - ['XXE', '/xxe_', [xxe]]
+  - ['쿠키로 관리자 되기', '/ba_lab', [role-bypass, access-bypass, cookie-trust]]
+  - ['민감 정보가 보이는 오류 화면', '/500error|/data_exp', [debug-error]]
+  - ['명령 실행', '/cmd_lab', [cmdi]]
+  - ['짧은 인증번호', '/otp', [otp-limit]]
+  - ['비밀 화면', '/secret|/sec_mis', [access-bypass, host-header, header-trust]]
+  - ['YAML로 코드 실행', '/a9_lab', [deserialization, code-exec]]
+  - ['로그 화면 노출', '/debug', [exposed-file, debug-error, data-exposure]]
+  - ['입장권 제한 우회', '/insecure-design_lab', [race, negative-number, step-skip]]
+  - ['접근 제어 1 (쿠키)', '/broken_access_lab_1', [role-bypass, access-bypass, cookie-trust]]
+  - ['접근 제어 2 (User-Agent)', '/broken_access_lab_2', [role-bypass, access-bypass, header-trust]]
+  - ['서버 파일 읽기', '/ssrf_lab', [path-traversal, ssrf]]

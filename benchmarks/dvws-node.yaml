@@ -1,0 +1,19 @@
+target: {name: dvws-node}
+authorization: {owner: practice, basis: public practice app run locally}
+launch:
+  image: brightsec/dvws-node:latest
+  command: sh -c "until node -e \"require('mysql').createConnection({host:'dvws-mysql',user:'root',password:'mysecretpassword'}).connect(e=>process.exit(e?1:0))\"; do sleep 2; done; node startup_script.js && npm start"
+  port: 80
+  ready_timeout: 240
+  env: {SQL_LOCAL_CONN_URL: dvws-mysql, "MONGO_LOCAL_CONN_URL": "mongodb://dvws-mongo:27017/node-dvws"}
+  services:
+    - {name: dvws-mongo, image: "mongo:4.4", user: "999:999"}
+    - {name: dvws-mysql, image: "mysql:8.0", command: --default-authentication-plugin=mysql_native_password, user: "999:999", env: {MYSQL_ROOT_PASSWORD: mysecretpassword}}
+accounts:
+  - name: 사용자 가
+    setup: [{post: /api/v2/users, json: {username: rpuserga, password: Rp-pass-1234}}]
+    login: {post: /api/v2/login, json: {username: rpuserga, password: Rp-pass-1234}}
+  - name: 사용자 나
+    setup: [{post: /api/v2/users, json: {username: rpuserna, password: Rp-pass-5678}}]
+    login: {post: /api/v2/login, json: {username: rpuserna, password: Rp-pass-5678}}
+scan: {minutes: 9}

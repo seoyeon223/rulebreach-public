@@ -1,0 +1,4 @@
+target: {name: vulnerableapp}
+authorization: {owner: practice, basis: public practice app run locally}
+launch: {image: "sasanlabs/owasp-vulnerableapp:latest", port: 9090, ready_timeout: 120}
+scan: {start: [/VulnerableApp/], minutes: 25, max_requests: 60000}

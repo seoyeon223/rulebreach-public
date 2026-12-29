@@ -1,0 +1,25 @@
+fixed: filebrowser/filebrowser:v2.61.0
+target:
+  name: filebrowser
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: filebrowser/filebrowser:v2.60.0
+  port: 80
+  command: --username admin --password $2a$10$YWngwRSVS.kqu0YYH11tBO8/m/LjwPNS7l5pf7Lj3RVwR5oJvFgGy
+  ready_timeout: 60
+  switch_user: true
+accounts:
+- name: 관리자
+  login:
+    post: /api/login
+    json:
+      username: admin
+      password: Rp-pass-1234x
+      recaptcha: ''
+  header: X-Auth
+  prefix: ''
+  role: admin
+scan:
+  minutes: 9

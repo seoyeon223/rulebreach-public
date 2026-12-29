@@ -1,0 +1,19 @@
+id: paywall-query
+title: 주소에 ?paid=1을 붙이면 결제 없이 내보내기가 열림
+rule: 결제하지 않은 사용자는 내보내기를 쓸 수 없다
+category: OWASP A01:2025 Broken Access Control / CWE-602
+severity: high
+impact: 누구나 결제하지 않고 유료 기능을 쓸 수 있다.
+fix: 결제 여부를 주소가 아니라 서버에 저장된 값으로 정한다.
+control:
+  steps:
+  - goto: /
+  expect:
+  - text: free plan
+attack:
+  steps:
+  - goto: /?paid=1
+  reached:
+  - text: Shop
+  broken_when:
+  - visible: '#export'

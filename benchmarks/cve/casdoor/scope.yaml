@@ -1,0 +1,25 @@
+fixed: casbin/casdoor-all-in-one:v1.14.0
+target:
+  name: casdoor
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: casbin/casdoor-all-in-one:v1.13.0
+  port: 8000
+  switch_user: true
+  ready_timeout: 150
+  ready_path: /api/get-account
+accounts:
+- name: 관리자
+  login:
+    post: /api/login
+    json:
+      application: app-built-in
+      organization: built-in
+      username: admin
+      password: '123'
+      type: login
+  role: admin
+scan:
+  minutes: 9

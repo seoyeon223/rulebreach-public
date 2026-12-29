@@ -1,0 +1,4 @@
+target: {name: dvga}
+authorization: {owner: practice, basis: public practice app run locally}
+launch: {image: "dolevf/dvga:latest", port: 5013, ready_timeout: 120, env: {WEB_HOST: 0.0.0.0}}
+scan: {minutes: 9}

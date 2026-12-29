@@ -1,0 +1,25 @@
+fixed: langflowai/langflow:1.3.0
+target:
+  name: langflow
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: langflowai/langflow:1.2.0
+  port: 7860
+  ready_timeout: 240
+  ready_path: /health
+  env:
+    LANGFLOW_AUTO_LOGIN: 'false'
+    LANGFLOW_SUPERUSER: rpowner
+    LANGFLOW_SUPERUSER_PASSWORD: Rp-pass-1234
+accounts:
+- name: 관리자
+  login:
+    post: /api/v1/login
+    form:
+      username: rpowner
+      password: Rp-pass-1234
+  role: admin
+scan:
+  minutes: 9

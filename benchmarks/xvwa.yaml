@@ -1,0 +1,18 @@
+target: {name: xvwa}
+authorization: {owner: practice, basis: public practice app run locally}
+launch:
+  image: bitnetsecdave/xvwa:latest
+  command: sh -c "sed -i 's#^exec supervisord.*#(/start-mysqld.sh \&); until mysql -uroot -e status; do sleep 1; done; exec /start-apache2.sh#' /run.sh && exec /run.sh"
+  port: 80
+  ready_timeout: 180
+  switch_user: true
+accounts:
+  - name: 사용자 가
+    login: {post: /xvwa/login.php, form: {username: xvwa, password: xvwa}}
+  - name: 사용자 나
+    login: {post: /xvwa/login.php, form: {username: user, password: vulnerable}}
+scan:
+  setup: [{get: "/xvwa/setup/?action=do"}]
+  start: [/xvwa/]
+  exclude: [/xvwa/setup]
+  minutes: 9

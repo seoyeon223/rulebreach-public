@@ -1,0 +1,12 @@
+fixed: plantuml/plantuml-server:jetty-v1.2023.10
+target:
+  name: plantuml
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: plantuml/plantuml-server:jetty-v1.2023.8
+  port: 8080
+  ready_timeout: 90
+scan:
+  minutes: 9

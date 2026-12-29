@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2023-48294 장비를 볼 권한이 없는 사용자도 그래프 주소로 어떤 장비가 등록되어 있는지 알아낼 수 있음', '/graph\.php', [idor-read, role-bypass, admin-access, data-exposure, user-enumeration]]

@@ -1,0 +1,17 @@
+# NodeGoat의 튜토리얼 화면과 소스 코드에서 옮김. 패키지 버전, 로그, HTTPS는 뺐다
+# 도구를 돌리기 전에 적은 정답. 도구의 지금 점검 항목에 없는 문제도 뺄 수 없으므로 그대로 넣었다.
+role: holdout  # develop: 결과를 보고 도구를 고치는 앱, holdout: 고칠 때 놓친 내용을 보지 않는 앱
+holes:  # [문제, 발견 위치(정규식), 맞는 점검 항목]
+  - ['서버에서 자바스크립트 실행', '/contributions', [ssti, code-exec, nosqli, cmdi]]
+  - ['NoSQL 인젝션', '/allocations', [nosqli]]
+  - ['사용자 있는지 알 수 있음', '/login', [user-enum]]
+  - ['비밀번호 대입을 막지 않음', '/login', [login-limit]]
+  - ['약한 비밀번호 허용', '/signup', [weak-password]]
+  - ['저장형 XSS', '/(memos|profile)', [xss-stored, xss-reflected]]
+  - ['다른 사용자의 자산 배분 보기', '/allocations', [idor-read]]
+  - ['보호 헤더', '', [security-headers]]
+  - ['일반 사용자가 관리자 화면 사용', '/benefits', [admin-access, data-exposure]]
+  - ['CSRF', '/(profile|contributions|memos|benefits)', [csrf]]
+  - ['열린 리다이렉트', '/learn', [open-redirect]]
+  - ['정규식으로 멈춤', '/profile', [hang]]
+  - ['쿠키 보호 설정', '', [cookie-flags]]

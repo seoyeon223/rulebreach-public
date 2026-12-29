@@ -1,0 +1,4 @@
+target: {name: vampi}
+authorization: {owner: practice, basis: public practice app run locally}
+launch: {image: erev0s/vampi, port: 5000, env: {vulnerable: "1", tokentimetolive: "60"}}
+scan: {setup: [{get: /createdb}]}

@@ -1,0 +1,12 @@
+target: {name: altoro}
+authorization: {owner: practice, basis: public practice app run locally}
+launch:
+  image: mirror.gcr.io/eystsen/altoro:latest
+  port: 8080
+  ready_timeout: 180
+accounts:
+  - name: 사용자 가
+    login: {post: /doLogin, form: {uid: jsmith, passw: demo1234, btnSubmit: Login}}
+  - name: 사용자 나
+    login: {post: /doLogin, form: {uid: jdoe, passw: demo1234, btnSubmit: Login}}
+scan: {minutes: 9}

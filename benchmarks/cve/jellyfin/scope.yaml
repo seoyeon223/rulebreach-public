@@ -1,0 +1,13 @@
+fixed: jellyfin/jellyfin:10.7.3
+target:
+  name: jellyfin
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: jellyfin/jellyfin:10.7.2
+  port: 8096
+  ready_timeout: 150
+  ready_path: /System/Info/Public
+scan:
+  minutes: 9

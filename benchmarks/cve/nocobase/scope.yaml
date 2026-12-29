@@ -1,0 +1,43 @@
+fixed: nocobase/nocobase:2.0.61
+target:
+  name: nocobase
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: nocobase/nocobase:2.0.60
+  port: 13000
+  services:
+  - name: db
+    image: postgres:16-alpine
+    user: postgres
+    env:
+      POSTGRES_PASSWORD: rootpass
+      POSTGRES_DB: nocobase
+  env:
+    APP_KEY: rp-secret-rp-secret
+    DB_DIALECT: postgres
+    DB_HOST: db
+    DB_PORT: '5432'
+    DB_DATABASE: nocobase
+    DB_USER: postgres
+    DB_PASSWORD: rootpass
+    INIT_ROOT_EMAIL: admin@example.com
+    INIT_ROOT_PASSWORD: Rp-pass-1234
+    INIT_ROOT_USERNAME: rpowner
+  switch_user: true
+  ready_timeout: 300
+  ready_path: /api/app:getInfo
+accounts:
+- name: 관리자
+  login:
+    post: /api/auth:signIn
+    json:
+      account: admin@example.com
+      password: Rp-pass-1234
+    headers:
+      X-Authenticator: basic
+  token: data.token
+  role: admin
+scan:
+  minutes: 9

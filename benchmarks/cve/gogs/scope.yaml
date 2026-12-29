@@ -1,0 +1,87 @@
+fixed: gogs/gogs:0.14.3
+target:
+  name: gogs
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: gogs/gogs:0.14.2
+  port: 3000
+  switch_user: true
+accounts:
+- name: 가
+  login:
+    post: /user/login
+    form:
+      user_name: rpalice
+      password: Rp-pass-1234
+  setup:
+  - post: /install
+    form:
+      db_type: SQLite3
+      db_path: /data/gogs.db
+      db_schema: public
+      ssl_mode: disable
+      app_name: Gogs
+      repo_root_path: /data/git/gogs-repositories
+      run_user: git
+      domain: target
+      ssh_port: '22'
+      http_port: '3000'
+      app_url: http://target:3000/
+      log_root_path: /app/gogs/log
+      default_branch: master
+      admin_name: rpowner
+      admin_passwd: Rp-pass-1234
+      admin_confirm_passwd: Rp-pass-1234
+      admin_email: a@example.com
+  - post: /user/sign_up
+    form:
+      user_name: rpalice
+      email: rpalice@example.com
+      password: Rp-pass-1234
+      retype: Rp-pass-1234
+    page: /user/sign_up
+    renew:
+    - _csrf
+  ids:
+    username: rpalice
+- name: 나
+  login:
+    post: /user/login
+    form:
+      user_name: rpbob
+      password: Rp-pass-1234
+  setup:
+  - post: /install
+    form:
+      db_type: SQLite3
+      db_path: /data/gogs.db
+      db_schema: public
+      ssl_mode: disable
+      app_name: Gogs
+      repo_root_path: /data/git/gogs-repositories
+      run_user: git
+      domain: target
+      ssh_port: '22'
+      http_port: '3000'
+      app_url: http://target:3000/
+      log_root_path: /app/gogs/log
+      default_branch: master
+      admin_name: rpowner
+      admin_passwd: Rp-pass-1234
+      admin_confirm_passwd: Rp-pass-1234
+      admin_email: a@example.com
+  - post: /user/sign_up
+    form:
+      user_name: rpbob
+      email: rpbob@example.com
+      password: Rp-pass-1234
+      retype: Rp-pass-1234
+    page: /user/sign_up
+    renew:
+    - _csrf
+  ids:
+    username: rpbob
+scan:
+  minutes: 9

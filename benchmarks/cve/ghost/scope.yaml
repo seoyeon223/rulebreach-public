@@ -1,0 +1,41 @@
+fixed: ghost:6.19.1-alpine
+target:
+  name: ghost
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: ghost:6.18.2-alpine
+  port: 2368
+  switch_user: true
+  ready_timeout: 150
+  ready_path: /ghost/api/admin/site/
+  env:
+    NODE_ENV: development
+    url: http://target:2368
+    server__host: 0.0.0.0
+    database__client: sqlite3
+    database__connection__filename: /var/lib/ghost/content/data/g.db
+    security__staffDeviceVerification: 'false'
+accounts:
+- name: 관리자
+  login:
+    post: /ghost/api/admin/session
+    json:
+      username: owner@example.com
+      password: Rp-pass-1234x
+    headers:
+      Origin: http://target:2368
+  setup:
+  - post: /ghost/api/admin/authentication/setup/
+    json:
+      setup:
+      - name: Owner
+        email: owner@example.com
+        password: Rp-pass-1234x
+        blogTitle: rp
+    headers:
+      Origin: http://target:2368
+  role: admin
+scan:
+  minutes: 9

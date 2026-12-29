@@ -1,0 +1,18 @@
+target: {name: gitea}
+authorization: {owner: practice, basis: public open source app run locally}
+launch:
+  image: "gitea/gitea:1.24"
+  port: 3000
+  ready_timeout: 120
+  switch_user: true
+  env: {GITEA__security__INSTALL_LOCK: "true", GITEA__database__DB_TYPE: sqlite3, GITEA__service__DISABLE_REGISTRATION: "false", GITEA__server__ROOT_URL: "http://target:3000/"}
+accounts:
+  - name: 가
+    setup: [{post: /user/sign_up, form: {user_name: rpalice, email: rpalice@example.com, password: Rp-test-1234, retype: Rp-test-1234}, page: /user/sign_up, renew: [_csrf]}]
+    login: {post: /user/login, form: {user_name: rpalice, password: Rp-test-1234}}
+    ids: {username: rpalice}
+  - name: 나
+    setup: [{post: /user/sign_up, form: {user_name: rpbob, email: rpbob@example.com, password: Rp-test-1234, retype: Rp-test-1234}, page: /user/sign_up, renew: [_csrf]}]
+    login: {post: /user/login, form: {user_name: rpbob, password: Rp-test-1234}}
+    ids: {username: rpbob}
+scan: {minutes: 9}

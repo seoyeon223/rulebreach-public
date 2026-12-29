@@ -1,0 +1,16 @@
+fixed: solr:8.8.2-slim
+target:
+  name: solr
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: solr:8.8.1-slim
+  command: solr-precreate demo
+  port: 8983
+  ready_timeout: 120
+  ready_path: /solr/demo/admin/ping
+  env:
+    SOLR_HEAP: 400m
+scan:
+  minutes: 9

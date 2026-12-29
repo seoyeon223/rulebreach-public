@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ruleproof"
+version = "0.1.0"
+description = "Attack one authorized target in a local sandbox, prove what breaks, report and retest."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["pyyaml>=6", "pypdf>=5"]
+
+[project.optional-dependencies]
+ai = ["anthropic>=2.25"]
+dev = ["pytest>=8", "ruff>=0.8", "anthropic>=2.25"]
+
+[project.scripts]
+ruleproof = "ruleproof.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ruleproof"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["docker: needs a running Docker daemon (skipped when there is none)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

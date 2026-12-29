@@ -1,0 +1,22 @@
+target: {name: mutillidae}
+authorization: {owner: practice, basis: public practice app run locally}
+launch:
+  image: webpwnized/mutillidae:www
+  command: >-
+    sh -c "until php -r 'mysqli_report(0); exit(@mysqli_connect(\"database\", \"root\", \"mutillidae\") ? 0 : 1);'; do sleep 1; done;
+    exec apache2ctl -D FOREGROUND"
+  port: 80
+  ready_timeout: 180
+  switch_user: true
+  services:
+    - {name: database, image: "webpwnized/mutillidae:database", user: "999:999"}
+accounts:
+  - name: 사용자 가
+    login: {post: "/index.php?page=login.php", form: {username: adrian, password: somepassword, login-php-submit-button: Login}}
+  - name: 사용자 나
+    login: {post: "/index.php?page=login.php", form: {username: jeremy, password: password, login-php-submit-button: Login}}
+scan:
+  setup: [{get: /set-up-database.php}]
+  start: [/index.php]
+  exclude: [/set-up-database.php]
+  minutes: 9

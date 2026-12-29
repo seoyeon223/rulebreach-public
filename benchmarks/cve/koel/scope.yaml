@@ -1,0 +1,34 @@
+fixed: phanan/koel:9.7.0
+target:
+  name: koel
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: phanan/koel:9.6.0
+  port: 80
+  services:
+  - name: db
+    image: mariadb:10.6
+    user: mysql
+    env:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: koel
+      MARIADB_USER: app
+      MARIADB_PASSWORD: rootpass
+  folder: start
+  entrypoint: sh
+  command: /service/start.sh
+  switch_user: true
+  ready_timeout: 240
+accounts:
+- name: 관리자
+  login:
+    post: /api/me
+    json:
+      email: admin@koel.dev
+      password: KoelIsCool
+  token: token
+  role: admin
+scan:
+  minutes: 9

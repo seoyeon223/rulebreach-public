@@ -1,0 +1,30 @@
+fixed: advplyr/audiobookshelf:2.19.1
+target:
+  name: audiobookshelf
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: advplyr/audiobookshelf:2.19.0
+  port: 80
+  ready_timeout: 90
+  switch_user: true
+  env:
+    HOST: 0.0.0.0
+accounts:
+- name: 관리자
+  login:
+    post: /login
+    json:
+      username: root
+      password: Rp-pass-1234
+  setup:
+  - post: /init
+    json:
+      newRoot:
+        username: root
+        password: Rp-pass-1234
+  token: user.token
+  role: admin
+scan:
+  minutes: 9

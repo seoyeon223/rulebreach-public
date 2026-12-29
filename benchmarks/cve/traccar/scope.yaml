@@ -1,0 +1,44 @@
+fixed: traccar/traccar:6.0
+target:
+  name: traccar
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: traccar/traccar:5.12
+  port: 8082
+  ready_timeout: 150
+  ready_path: /api/server
+accounts:
+- name: 관리자
+  login:
+    post: /api/session
+    form:
+      email: rpowner@example.com
+      password: Rp-pass-1234
+  setup:
+  - post: /api/users
+    json:
+      name: rpowner
+      email: rpowner@example.com
+      password: Rp-pass-1234
+  role: admin
+- name: 사용자
+  login:
+    post: /api/session
+    form:
+      email: rpuser@example.com
+      password: Rp-pass-1234
+  setup:
+  - post: /api/users
+    json:
+      name: rpowner
+      email: rpowner@example.com
+      password: Rp-pass-1234
+  - post: /api/users
+    json:
+      name: rpuser
+      email: rpuser@example.com
+      password: Rp-pass-1234
+scan:
+  minutes: 9

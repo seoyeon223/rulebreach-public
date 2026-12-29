@@ -1,0 +1,12 @@
+fixed: lobehub/lobe-chat:v0.150.6
+target:
+  name: lobechat
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: lobehub/lobe-chat:v0.150.5
+  port: 3210
+  ready_timeout: 90
+scan:
+  minutes: 9

@@ -1,0 +1,30 @@
+fixed: directus/directus:11.9.3
+target:
+  name: directus
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: directus/directus:11.9.2
+  port: 8055
+  env:
+    SECRET: rp-secret-1234
+    ADMIN_EMAIL: admin@example.com
+    ADMIN_PASSWORD: Rp-pass-1234
+    DB_CLIENT: sqlite3
+    DB_FILENAME: /directus/database/data.db
+    TELEMETRY: 'false'
+    PUBLIC_URL: http://target:8055
+  ready_timeout: 150
+  ready_path: /server/health
+accounts:
+- name: 관리자
+  login:
+    post: /auth/login
+    json:
+      email: admin@example.com
+      password: Rp-pass-1234
+  token: data.access_token
+  role: admin
+scan:
+  minutes: 9

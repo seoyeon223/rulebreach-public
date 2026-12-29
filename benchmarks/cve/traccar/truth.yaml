@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2024-31214 기기 사진 대신 HTML 파일을 원하는 폴더에 올림', '/api/devices/.*image|/device\.html', [upload-active, upload-path, xss-stored, path-traversal]]

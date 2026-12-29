@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2025-60898 로그인 없이 작은 그림을 만들 때 내부 주소에도 요청함', '/thumbnails', [ssrf]]

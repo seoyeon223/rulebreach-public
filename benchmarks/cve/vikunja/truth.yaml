@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2026-33313 내 할 일의 번호로 다른 사람의 댓글을 읽음', '/comments', [idor-read, idor-write]]

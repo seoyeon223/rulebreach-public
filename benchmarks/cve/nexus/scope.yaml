@@ -1,0 +1,14 @@
+fixed: sonatype/nexus3:3.68.1
+target:
+  name: nexus
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: sonatype/nexus3:3.68.0
+  port: 8081
+  ready_timeout: 300
+  env:
+    INSTALL4J_ADD_VM_PARAMS: -Xms450m -Xmx450m -XX:MaxDirectMemorySize=200m -Djava.util.prefs.userRoot=/nexus-data/javaprefs
+scan:
+  minutes: 9

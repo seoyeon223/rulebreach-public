@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2022-0944 데이터베이스 연결 정보의 값이 서버에서 코드로 실행됨', '/api/(test-connection|connections)', [ssti, code-exec, cmdi]]

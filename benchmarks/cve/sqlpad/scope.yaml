@@ -1,0 +1,24 @@
+fixed: sqlpad/sqlpad:6.10.1
+target:
+  name: sqlpad
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: sqlpad/sqlpad:6.10.0
+  port: 3000
+  ready_timeout: 90
+  switch_user: true
+  env:
+    SQLPAD_ADMIN: admin@example.com
+    SQLPAD_ADMIN_PASSWORD: Rp-pass-1234
+accounts:
+- name: 관리자
+  login:
+    post: /api/signin
+    json:
+      email: admin@example.com
+      password: Rp-pass-1234
+  role: admin
+scan:
+  minutes: 9

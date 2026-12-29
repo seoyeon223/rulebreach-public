@@ -1,0 +1,42 @@
+fixed: nocodb/nocodb:0.111.0
+target:
+  name: nocodb
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: nocodb/nocodb:0.106.0
+  port: 8080
+  ready_timeout: 150
+accounts:
+- name: 관리자
+  login:
+    post: /api/v1/auth/user/signin
+    json:
+      email: rpowner@example.com
+      password: Rp-pass-1234
+  setup:
+  - post: /api/v1/auth/user/signup
+    json:
+      email: rpowner@example.com
+      password: Rp-pass-1234
+  header: xc-auth
+  role: admin
+- name: 사용자
+  login:
+    post: /api/v1/auth/user/signin
+    json:
+      email: rpuser@example.com
+      password: Rp-pass-1234
+  setup:
+  - post: /api/v1/auth/user/signup
+    json:
+      email: rpowner@example.com
+      password: Rp-pass-1234
+  - post: /api/v1/auth/user/signup
+    json:
+      email: rpuser@example.com
+      password: Rp-pass-1234
+  header: xc-auth
+scan:
+  minutes: 9

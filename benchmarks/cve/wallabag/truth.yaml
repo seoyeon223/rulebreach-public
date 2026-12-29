@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2023-0609 다른 사람이 저장한 글을 번호만 바꿔 내려받음', '/export/', [idor-read]]

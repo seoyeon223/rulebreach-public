@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2024-47067 설치 파일 주소의 이름에 넣은 스크립트가 응답에 그대로 나옴', '/i/', [xss-reflected]]

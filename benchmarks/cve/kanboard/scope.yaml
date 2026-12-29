@@ -1,0 +1,23 @@
+fixed: kanboard/kanboard:v1.2.51
+target:
+  name: kanboard
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: kanboard/kanboard:v1.2.50
+  port: 80
+  switch_user: true
+accounts:
+- name: 관리자
+  login:
+    post: /?controller=AuthController&action=check
+    form:
+      username: admin
+      password: admin
+    page: /login
+    renew:
+    - csrf_token
+  role: admin
+scan:
+  minutes: 9

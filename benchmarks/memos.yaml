@@ -1,0 +1,16 @@
+# 실제로 쓰이는 앱. 잘못된 경고를 잰다
+target: {name: memos}
+authorization: {owner: practice, basis: public practice app run locally}
+launch: {image: "neosmemo/memos:stable", port: 5230, ready_timeout: 120, switch_user: true}
+accounts:
+  - name: 관리자  # 처음 가입한 사람이 관리자가 된다
+    role: admin
+    setup: [{post: /api/users, json: {username: rpadmin, password: Rp-pass-9012, role: ADMIN}}]
+    login: {post: /api/auth/signin, json: {passwordCredentials: {username: rpadmin, password: Rp-pass-9012}}}
+  - name: 사용자 가
+    setup: [{post: /api/users, json: {username: rpuserga, password: Rp-pass-1234, role: USER}}]
+    login: {post: /api/auth/signin, json: {passwordCredentials: {username: rpuserga, password: Rp-pass-1234}}}
+  - name: 사용자 나
+    setup: [{post: /api/users, json: {username: rpuserna, password: Rp-pass-5678, role: USER}}]
+    login: {post: /api/auth/signin, json: {passwordCredentials: {username: rpuserna, password: Rp-pass-5678}}}
+scan: {minutes: 9}

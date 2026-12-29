@@ -1,0 +1,26 @@
+fixed: deluan/navidrome:0.53.0
+target:
+  name: navidrome
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: deluan/navidrome:0.52.5
+  port: 4533
+accounts:
+- name: 관리자
+  login:
+    post: /auth/login
+    json:
+      username: rpowner
+      password: Rp-pass-1234
+  setup:
+  - post: /auth/createAdmin
+    json:
+      username: rpowner
+      password: Rp-pass-1234
+  header: x-nd-authorization
+  token: token
+  role: admin
+scan:
+  minutes: 9

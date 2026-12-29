@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2026-31831 소식지 그림 주소로 서버의 아무 파일이나 읽음', '/newsletter/image', [path-traversal]]

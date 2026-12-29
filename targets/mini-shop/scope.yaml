@@ -1,0 +1,13 @@
+# 예시 대상: 일부러 취약하게 만든 아주 작은 가게 (tests/fixtures/mini)
+target:
+  name: mini-shop
+  source: ../../tests/fixtures/mini
+
+authorization:
+  owner: example
+  basis: 이 저장소에 든 연습용 앱
+
+launch:
+  base: python:3.12-slim
+  command: python app.py
+  port: 8000

@@ -1,0 +1,16 @@
+fixed: metabase/metabase:v0.40.5
+target:
+  name: metabase
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: metabase/metabase:v0.40.4
+  port: 3000
+  switch_user: true
+  ready_timeout: 240
+  ready_path: /api/session/properties
+  env:
+    JAVA_OPTS: -Xmx600m
+scan:
+  minutes: 9

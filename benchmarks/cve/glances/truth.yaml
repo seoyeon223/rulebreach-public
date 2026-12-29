@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2026-30928 로그인 없이 설정 파일의 비밀번호를 보여 줌', '/api/4/config', [data-exposure, client-secret]]

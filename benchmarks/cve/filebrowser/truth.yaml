@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2026-28492 폴더 하나를 공유하면 옆에 있는 폴더까지 로그인 없이 보임', '/api/public', [path-traversal, data-exposure, idor-read, access-bypass]]

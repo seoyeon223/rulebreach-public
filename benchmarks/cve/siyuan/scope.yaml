@@ -1,0 +1,20 @@
+fixed: b3log/siyuan:v3.5.4
+target:
+  name: siyuan
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: b3log/siyuan:v3.5.3
+  port: 6806
+  entrypoint: sh
+  command: -c "mkdir -p /siyuan/workspace && exec /opt/siyuan/entrypoint.sh --accessAuthCode=code12345"
+  switch_user: true
+accounts:
+- name: 사용자
+  login:
+    post: /api/system/loginAuth
+    json:
+      authCode: code12345
+scan:
+  minutes: 9

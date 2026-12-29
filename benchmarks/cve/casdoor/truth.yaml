@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2022-24124 목록을 거르는 열 이름이 SQL이 됨', '/api/get-.*\[query:(field|value)\]', [sqli-error, sqli-boolean, sqli-time]]

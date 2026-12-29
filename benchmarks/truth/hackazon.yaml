@@ -1,0 +1,31 @@
+# Hackazon의 취약점 설정(assets/config/vuln)과 컨트롤러 소스에서 옮기고, 하나씩 손으로 요청을 보내 확인했다. AMF와 GWT 두 개만 소스로 확인했다.
+# 이 앱을 도구로 처음 점검하기 전에 적은 정답.
+# 켜져 있지만 뺀 것: 위시리스트 담기와 빼기의 id(주소 규칙이 따옴표를 막는다), 주문 번호 XSS(숫자가 아니면 오류),
+# XML 외부 개체(직접 보내 보니 값이 들어오지 않는다), 상품 번호의 숫자 넘침(결과를 정하기 어렵다), 문의 CSRF(남의 이름으로 할 수 있는 일이 없다).
+role: holdout
+holes:  # [문제, 발견 위치(정규식), 맞는 점검 항목]
+  - ['로그인 SQL 인젝션', '/user/login', [sqli-error, sqli-boolean, sqli-time, sqli-login]]
+  - ['상품 보기 SQL 인젝션', '/product/view', [sqli-error, sqli-boolean, sqli-time]]
+  - ['분류 보기 SQL 인젝션', '/category/view', [sqli-error, sqli-boolean, sqli-time]]
+  - ['검색 분류 번호 SQL 인젝션', '/search', [sqli-error, sqli-boolean, sqli-time]]
+  - ['검색어 XSS', '/search', [xss-reflected]]
+  - ['본 상품 쿠키 SQL 인젝션', 'visited_products', [sqli-error, sqli-boolean, sqli-time]]
+  - ['문서 보기 명령 실행', '/account/documents', [cmdi]]
+  - ['도움말로 다른 파일 읽기', '/account/help_articles', [path-traversal, cmdi]]
+  - ['프로필 이름 SQL 인젝션', '/account/profile/edit', [sqli-error, sqli-boolean, sqli-time]]
+  - ['프로필 이름 저장 XSS', '/account', [xss-stored]]
+  - ['프로필 사진에 PHP 올리기', '/account/(profile/edit|add_photo)', [upload-active]]
+  - ['남의 주문 보기', '/account/orders', [idor-read]]
+  - ['남의 위시리스트 고치기', '/wishlist/edit', [idor-write]]
+  - ['위시리스트 만들기 CSRF', '/wishlist', [csrf]]
+  - ['위시리스트 이름 저장 XSS', '/wishlist', [xss-stored]]
+  - ['자주 묻는 질문 저장 XSS', '/faq', [xss-stored]]
+  - ['문의 이름 SQL 인젝션', '/contact', [sqli-error, sqli-boolean, sqli-time]]
+  - ['배송지 저장 XSS', '/checkout|/api/customerAddress', [xss-stored]]
+  - ['청구지 SQL 인젝션 (주문을 마칠 때 터짐)', '/checkout', [sqli-error, sqli-boolean, sqli-time]]
+  - ['쿠폰 SQL 인젝션 (AMF)', '/amf', [sqli-error, sqli-boolean, sqli-time]]
+  - ['상담 글 SQL 인젝션 (GWT)', 'HelpdeskService', [sqli-error, sqli-boolean, sqli-time]]
+  - ['API 분류 목록 SQL 인젝션', '/api/category', [sqli-error, sqli-boolean, sqli-time]]
+  - ['API 사용자 이름 SQL 인젝션', '/api/user', [sqli-error, sqli-boolean, sqli-time]]
+  - ['API 분류 이름 저장 XSS', '/api/category', [xss-stored]]
+  - ['관리자가 아닌데 API로 분류 고치기', '/api/category', [admin-access, role-bypass, idor-write]]

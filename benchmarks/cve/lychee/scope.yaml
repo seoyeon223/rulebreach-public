@@ -1,0 +1,26 @@
+fixed: lycheeorg/lychee:v6.6.10
+target:
+  name: lychee
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: lycheeorg/lychee:v6.6.9
+  port: 80
+  folder: start
+  entrypoint: sh
+  command: /service/start.sh
+  switch_user: true
+  env:
+    DB_CONNECTION: sqlite
+    APP_URL: http://target
+    ADMIN_USER: rpowner
+    ADMIN_PASSWORD: Rp-pass-1234
+  ready_timeout: 150
+accounts:
+- name: 관리자
+  headers:
+    Authorization: rp-api-token-1
+  role: admin
+scan:
+  minutes: 9

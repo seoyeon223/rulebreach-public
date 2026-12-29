@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+# 점검 결과에는 고객 정보와 증거가 들어가므로 저장소에 올리지 않는다.
+runs/

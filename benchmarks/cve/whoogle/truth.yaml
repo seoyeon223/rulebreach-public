@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2024-22205 검색 결과를 대신 열어 주는 주소로 서버가 안쪽 주소에 요청을 보냄', '/(window|element)', [ssrf]]

@@ -1,0 +1,18 @@
+fixed: freshrss/freshrss:1.27.0
+target:
+  name: freshrss
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: freshrss/freshrss:1.26.3
+  port: 80
+  folder: settings
+  entrypoint: sh
+  command: -c "cp /service/config.custom.php /var/www/FreshRSS/data/ && exec ./Docker/entrypoint.sh sh -c '. /etc/apache2/envvars && exec apache2 -D FOREGROUND'"
+  switch_user: true
+  env:
+    FRESHRSS_INSTALL: --api-enabled --base-url http://target --db-type sqlite --default-user rpowner --language en
+    FRESHRSS_USER: --user rpowner --password Rp-pass-1234 --language en
+scan:
+  minutes: 9

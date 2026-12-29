@@ -1,0 +1,47 @@
+fixed: dolibarr/dolibarr:19.0.2
+target:
+  name: dolibarr
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: dolibarr/dolibarr:18.0.5
+  port: 80
+  services:
+  - name: db
+    image: mariadb:10.6
+    user: mysql
+    env:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: dolibarr
+      MARIADB_USER: app
+      MARIADB_PASSWORD: rootpass
+  env:
+    DOLI_DB_HOST: db
+    DOLI_DB_USER: app
+    DOLI_DB_PASSWORD: rootpass
+    DOLI_DB_NAME: dolibarr
+    DOLI_ADMIN_LOGIN: admin
+    DOLI_ADMIN_PASSWORD: Rp-pass-1234
+    DOLI_URL_ROOT: http://target
+    DOLI_ENABLE_MODULES: Societe,Facture
+  folder: start
+  entrypoint: bash
+  command: /service/start.sh
+  switch_user: true
+  ready_timeout: 300
+accounts:
+- name: 관리자
+  login:
+    post: /index.php?mainmenu=home
+    form:
+      username: admin
+      password: Rp-pass-1234
+      actionlogin: login
+      loginfunction: loginfunction
+    page: /index.php
+    renew:
+    - token
+  role: admin
+scan:
+  minutes: 9

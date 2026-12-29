@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2026-27584 로그인 없이 은행 연결 기능에 요청할 수 있음', '/(simplefin|pluggyai)', [access-bypass, data-exposure, admin-access, anon-write]]

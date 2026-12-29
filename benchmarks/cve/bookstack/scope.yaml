@@ -1,0 +1,63 @@
+fixed: linuxserver/bookstack:21.11.3
+target:
+  name: bookstack
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: linuxserver/bookstack:21.11.2
+  port: 80
+  services:
+  - name: db
+    image: mariadb:10.6
+    user: mysql
+    env:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: bookstack
+      MARIADB_USER: app
+      MARIADB_PASSWORD: rootpass
+  folder: start
+  entrypoint: bash
+  command: /service/start.sh
+  env:
+    DB_HOST: db
+    DB_USER: app
+    DB_PASS: rootpass
+    DB_DATABASE: bookstack
+    APP_URL: http://target
+    PUID: '1000'
+    PGID: '1000'
+  switch_user: true
+  ready_timeout: 240
+  ready_path: /login
+accounts:
+- name: 관리자
+  login:
+    post: /login
+    form:
+      email: admin@admin.com
+      password: password
+    page: /login
+    renew:
+    - _token
+  role: admin
+- name: rpone
+  login:
+    post: /login
+    form:
+      email: rpone@example.com
+      password: Rp-pass-1234
+    page: /login
+    renew:
+    - _token
+- name: rptwo
+  login:
+    post: /login
+    form:
+      email: rptwo@example.com
+      password: Rp-pass-1234
+    page: /login
+    renew:
+    - _token
+scan:
+  minutes: 9

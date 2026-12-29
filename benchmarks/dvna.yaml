@@ -1,0 +1,12 @@
+target: {name: dvna}
+authorization: {owner: practice, basis: public practice app run locally}
+launch: {image: "appsecco/dvna:sqlite", port: 9090, ready_timeout: 120}
+accounts:
+  -
+    name: 사용자 가
+    setup: [{post: /register, form: {name: ga, username: rpuserga, email: ga@example.com, password: Rp-pass-1234, cpassword: Rp-pass-1234}}]
+    login: {post: /login, form: {username: rpuserga, password: Rp-pass-1234}}
+  - name: 사용자 나
+    setup: [{post: /register, form: {name: na, username: rpuserna, email: na@example.com, password: Rp-pass-5678, cpassword: Rp-pass-5678}}]
+    login: {post: /login, form: {username: rpuserna, password: Rp-pass-5678}}
+scan: {minutes: 9}

@@ -1,0 +1,13 @@
+target: {name: dvwa}
+authorization: {owner: practice, basis: public practice app run locally}
+launch: {image: "vulnerables/web-dvwa:latest", port: 80, ready_timeout: 120, switch_user: true}
+accounts:
+  - name: 관리자가 아닌 계정
+    cookies: {security: impossible}
+    login: {post: /login.php, form: {username: admin, password: password, Login: Login}}
+scan:
+  setup:
+    - {post: /setup.php, form: {create_db: "Create / Reset Database"}, page: /setup.php, renew: [user_token]}
+  start: [/index.php]
+  exclude: [/setup.php, /security.php, /phpinfo.php]
+  minutes: 9

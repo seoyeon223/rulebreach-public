@@ -1,0 +1,46 @@
+fixed: vikunja/vikunja:2.2.0
+target:
+  name: vikunja
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: vikunja/vikunja:2.1.0
+  port: 3456
+  ready_timeout: 90
+  env:
+    VIKUNJA_SERVICE_JWTSECRET: rp-secret-rp-secret-rp-secret-rp-secret
+    VIKUNJA_SERVICE_PUBLICURL: http://target:3456/
+    VIKUNJA_DATABASE_PATH: /dev/shm/v.db
+    VIKUNJA_FILES_BASEPATH: /dev/shm/files
+    VIKUNJA_RATELIMIT_NOAUTHLIMIT: "10000"
+    VIKUNJA_RATELIMIT_LIMIT: "100000"
+accounts:
+- name: 회원1
+  login:
+    post: /api/v1/login
+    json:
+      username: rpone
+      password: Rp-pass-1234
+  setup:
+  - post: /api/v1/register
+    json:
+      username: rpone
+      email: rpone@example.com
+      password: Rp-pass-1234
+  token: token
+- name: 회원2
+  login:
+    post: /api/v1/login
+    json:
+      username: rptwo
+      password: Rp-pass-1234
+  setup:
+  - post: /api/v1/register
+    json:
+      username: rptwo
+      email: rptwo@example.com
+      password: Rp-pass-1234
+  token: token
+scan:
+  minutes: 9

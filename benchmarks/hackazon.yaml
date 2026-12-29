@@ -1,0 +1,14 @@
+target: {name: hackazon}
+authorization: {owner: practice, basis: public practice app run locally}
+launch:
+  image: mirror.gcr.io/ianwijaya/hackazon:latest
+  port: 80
+  ready_timeout: 180
+  switch_user: true
+accounts:
+  - name: 사용자 가
+    login: {post: /user/login, form: {username: test_user, password: "123456"}}
+  - name: 사용자 나  # 가입 화면은 메일을 보내지 못해 503을 답하지만 가입은 된다
+    setup: [{post: /user/register, form: {first_name: b, last_name: b, email: rpuserna@example.com, username: rpuserna, password: Rp-pass-5678, password_confirmation: Rp-pass-5678}}]
+    login: {post: /user/login, form: {username: rpuserna, password: Rp-pass-5678}}
+scan: {minutes: 9}

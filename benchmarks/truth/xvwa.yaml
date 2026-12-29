@@ -1,0 +1,20 @@
+# XVWA의 메뉴와 소스 코드에서 옮김
+# 도구를 돌리기 전에 적은 정답. 도구의 지금 점검 항목에 없는 문제도 뺄 수 없으므로 그대로 넣었다.
+role: holdout  # develop: 결과를 보고 도구를 고치는 앱, holdout: 고칠 때 놓친 내용을 보지 않는 앱
+holes:  # [문제, 발견 위치(정규식), 맞는 점검 항목]
+  - ['SQL 인젝션', '/xvwa/vulnerabilities/sqli/', [sqli-error, sqli-boolean, sqli-time]]
+  - ['블라인드 SQL 인젝션', '/xvwa/vulnerabilities/sqli_blind', [sqli-error, sqli-boolean, sqli-time]]
+  - ['명령 실행', '/xvwa/vulnerabilities/cmdi', [cmdi]]
+  - ['XPath 인젝션', '/xvwa/vulnerabilities/xpath', [xpath]]
+  - ['파일 올리기', '/xvwa/vulnerabilities/fileupload', [upload-active, upload-path]]
+  - ['반사형 XSS', '/xvwa/vulnerabilities/reflected_xss', [xss-reflected, xss-dom, xss-stored]]
+  - ['저장형 XSS', '/xvwa/vulnerabilities/stored_xss', [xss-reflected, xss-dom, xss-stored]]
+  - ['DOM XSS', '/xvwa/vulnerabilities/dom_xss', [xss-reflected, xss-dom, xss-stored]]
+  - ['서버가 대신 요청', '/xvwa/vulnerabilities/ssrf_xspa', [ssrf]]
+  - ['파일 포함', '/xvwa/vulnerabilities/fi', [path-traversal, ssrf]]
+  - ['세션 문제', '/xvwa/vulnerabilities/sessionflaws|login', [session-fixation, cookie-flags, logout]]
+  - ['번호로 다른 자료 보기', '/xvwa/vulnerabilities/idor', [idor-read, access-bypass]]
+  - ['권한 확인 누락', '/xvwa/vulnerabilities/missfunc', [access-bypass, admin-access, anon-write]]
+  - ['CSRF', '/xvwa/vulnerabilities/csrf', [csrf]]
+  - ['열린 리다이렉트', '/xvwa/vulnerabilities/redirect', [open-redirect]]
+  - ['템플릿 인젝션', '/xvwa/vulnerabilities/ssti', [ssti]]

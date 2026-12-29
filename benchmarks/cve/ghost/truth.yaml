@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2026-26980 목록을 고르는 조건의 이름이 정렬하는 SQL이 됨', '/ghost/api/content/.*filter', [sqli-error, sqli-boolean, sqli-time, sqli-seen]]

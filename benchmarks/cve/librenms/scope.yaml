@@ -1,0 +1,63 @@
+fixed: librenms/librenms:23.11.0
+target:
+  name: librenms
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: librenms/librenms:23.9.1
+  port: 8000
+  services:
+  - name: db
+    image: mariadb:10.6
+    user: mysql
+    env:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: librenms
+      MARIADB_USER: app
+      MARIADB_PASSWORD: rootpass
+  folder: start
+  entrypoint: sh
+  command: /service/start.sh
+  env:
+    DB_HOST: db
+    DB_NAME: librenms
+    DB_USER: app
+    DB_PASSWORD: rootpass
+    LIBRENMS_BASE_URL: http://target:8000
+    PUID: '1000'
+    PGID: '1000'
+  switch_user: true
+  ready_timeout: 240
+  ready_path: /login
+accounts:
+- name: 관리자
+  login:
+    post: /login
+    form:
+      username: rpadmin
+      password: Rp-pass-1234
+    page: /login
+    renew:
+    - _token
+  role: admin
+- name: rpone
+  login:
+    post: /login
+    form:
+      username: rpone
+      password: Rp-pass-1234
+    page: /login
+    renew:
+    - _token
+- name: rptwo
+  login:
+    post: /login
+    form:
+      username: rptwo
+      password: Rp-pass-1234
+    page: /login
+    renew:
+    - _token
+scan:
+  minutes: 9

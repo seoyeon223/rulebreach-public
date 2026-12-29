@@ -1,0 +1,3 @@
+role: develop
+holes:
+- ['CVE-2021-4089 모델을 볼 권한이 막힌 사용자도 복제 화면으로 모델 정보를 볼 수 있음', '/models/[^ ]*/?clone', [data-exposure, admin-access, role-bypass, idor-read]]

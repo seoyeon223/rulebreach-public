@@ -1,0 +1,60 @@
+fixed: wallabag/wallabag:2.5.3
+target:
+  name: wallabag
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: wallabag/wallabag:2.5.2
+  port: 80
+  switch_user: true
+  ready_timeout: 150
+  env:
+    SYMFONY__ENV__DOMAIN_NAME: http://target
+    SYMFONY__ENV__FOSUSER_REGISTRATION: 'true'
+    SYMFONY__ENV__FOSUSER_CONFIRMATION: 'false'
+accounts:
+- name: 가
+  login:
+    post: /login_check
+    form:
+      _username: rpalice
+      _password: Rp-pass-1234
+    page: /login
+    renew:
+    - _csrf_token
+  setup:
+  - post: /register
+    form:
+      fos_user_registration_form[email]: rpalice@example.com
+      fos_user_registration_form[username]: rpalice
+      fos_user_registration_form[plainPassword][first]: Rp-pass-1234
+      fos_user_registration_form[plainPassword][second]: Rp-pass-1234
+    page: /register
+    renew:
+    - fos_user_registration_form[_token]
+  ids:
+    username: rpalice
+- name: 나
+  login:
+    post: /login_check
+    form:
+      _username: rpbob
+      _password: Rp-pass-1234
+    page: /login
+    renew:
+    - _csrf_token
+  setup:
+  - post: /register
+    form:
+      fos_user_registration_form[email]: rpbob@example.com
+      fos_user_registration_form[username]: rpbob
+      fos_user_registration_form[plainPassword][first]: Rp-pass-1234
+      fos_user_registration_form[plainPassword][second]: Rp-pass-1234
+    page: /register
+    renew:
+    - fos_user_registration_form[_token]
+  ids:
+    username: rpbob
+scan:
+  minutes: 9

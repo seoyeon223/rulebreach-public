@@ -1,0 +1,16 @@
+fixed: halohub/halo:2.22
+target:
+  name: halo
+authorization:
+  owner: practice
+  basis: public open source app run locally
+launch:
+  image: halohub/halo:2.21
+  port: 8090
+  ready_timeout: 240
+  ready_path: /actuator/health
+  env:
+    JVM_OPTS: -Xmx500m -Xms256m
+    HALO_WORK_DIR: /tmp/halo
+scan:
+  minutes: 9
